@@ -25,10 +25,11 @@ jobs:
           gradle-version: '8.9'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses:run: echo "Android SDK: $ANDROID_HOME"
 
-      - name: Install Android SDK packages
+      -       - name: Install Android SDK packages
         run: |
+          yes | sdkmanager --licenses || true
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Extract project ZIP
